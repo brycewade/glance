@@ -1,0 +1,22 @@
+.DS_Store
+
+# Secrets and device credentials stay outside the repository
+.env
+*.env
+!*.env.example
+*.key
+*.pem
+*.crt
+*.p12
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# PlatformIO
+.pio/
