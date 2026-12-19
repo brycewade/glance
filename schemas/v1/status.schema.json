@@ -33,7 +33,16 @@
     "tls_state": { "$ref": "#/$defs/nullable_short" },
     "mqtt_state": { "$ref": "#/$defs/nullable_short" },
     "backend_state": { "$ref": "#/$defs/nullable_short" },
-    "reset_reason": { "$ref": "#/$defs/nullable_short" }
+    "reset_reason": { "$ref": "#/$defs/nullable_short" },
+    "display": {
+      "description": "Pixel size of the whole display (all chained panels) as configured on the device; HUB75 panels cannot be detected. Reported so the backend can size charts and layouts without configuration. Devices without a display omit it. The last-will message drops it, so the backend keeps the last size it saw.",
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1, "maximum": 1024 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 1024 }
+      }
+    }
   },
   "$defs": {
     "nullable_short": {

@@ -21,5 +21,9 @@
   "tls_state": "ok",
   "mqtt_state": "connected",
   "backend_state": "ok",
-  "reset_reason": "poweron"
+  "reset_reason": "poweron",
+  "display": {
+    "width": 128,
+    "height": 64
+  }
 }

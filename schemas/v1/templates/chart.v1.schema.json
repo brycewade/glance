@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/templates/chart.v1.schema.json",
   "title": "chart.v1 scene data",
-  "description": "See docs/08-charts.md. Uniform samples: x_axis.step_s set, series carry values only. Irregular samples: no step_s, every series carries x with the same length as values (length equality and min < max are checked in code). Null breaks a line; never substitute zero. Publishers must serialize without NaN/Infinity.",
+  "description": "See docs/08-charts.md. Uniform samples: x_axis.step_s set, series carry values only. Irregular samples: no step_s, every series carries x with the same length as values (length equality and min < max are checked in code). Null breaks a line; never substitute zero. The cap is not tied to a display width: the backend sizes series from the display's reported width, and the display downsamples anything wider than its plot area. Publishers must serialize without NaN/Infinity.",
   "type": "object",
   "required": ["type", "x_axis", "y_axis", "series"],
   "properties": {
@@ -53,13 +53,13 @@
           "values": {
             "type": "array",
             "minItems": 1,
-            "maxItems": 120,
+            "maxItems": 256,
             "items": { "type": ["number", "null"] }
           },
           "x": {
             "type": "array",
             "minItems": 1,
-            "maxItems": 120,
+            "maxItems": 256,
             "items": { "type": "number" }
           }
         }

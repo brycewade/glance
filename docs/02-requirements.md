@@ -3,7 +3,7 @@ All timings are initial engineering targets, configurable and subject to hardwar
 
 | ID | Requirement | Acceptance |
 |---|---|---|
-| DISP-01 | Drive 128×64 RGB using DMA; support two chained 64×64 panels or equivalent | Test pattern verifies corners, seam, RGB, row addressing; no persistent flicker |
+| DISP-01 | Drive 128×64 RGB using DMA; support two chained 64×64 panels or equivalent; panel size and chain length are one setting so panels can be added | Test pattern verifies corners, seam, RGB, row addressing and shows each panel's number and an arrow, so a wrong panel count or arrangement is obvious; no persistent flicker; emulator renders templates at 128×64 and 192×64 |
 | DISP-02 | Render text, primitives, icons and clipped scrolling regions | Fixture screenshots and physical demo |
 | DISP-03 | Configurable brightness, safe boot blanking, optional auto-dim | No startup flash; manual override works |
 | CLK-01 | Local clock with NTP, timezone America/Chicago, DST, optional RTC | Clock runs offline after sync; DST tests; unknown time indicated |
