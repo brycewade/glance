@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "command_id": "c123",
+  "issued_at": "2026-12-17T20:00:00Z",
+  "expires_at": "2026-12-17T20:00:10Z",
+  "action": "set_brightness",
+  "args": {
+    "level": 40
+  }
+}

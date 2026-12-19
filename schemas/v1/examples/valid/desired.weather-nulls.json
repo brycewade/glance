@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "revision": 103,
+  "generated_at": "2026-12-17T20:00:00Z",
+  "scenes": [
+    {
+      "id": "weather",
+      "template": "weather.v1",
+      "priority": 20,
+      "expires_at": "2026-12-17T20:15:00Z",
+      "min_dwell_ms": 8000,
+      "data": {
+        "temperature_c": -2.1,
+        "humidity_pct": null,
+        "condition": null,
+        "icon": "cloudy",
+        "observed_at": "2026-12-17T20:00:00Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/templates/weather.v1.schema.json",
+  "title": "weather.v1 scene data",
+  "description": "Canonical Celsius; the display converts to Fahrenheit locally. Omit the scene rather than send an unknown temperature.",
+  "type": "object",
+  "required": ["temperature_c"],
+  "properties": {
+    "temperature_c": { "type": "number", "minimum": -90, "maximum": 70 },
+    "humidity_pct": {
+      "anyOf": [{ "type": "number", "minimum": 0, "maximum": 100 }, { "type": "null" }]
+    },
+    "condition": {
+      "description": "Provider's condition text, e.g. Cloudy. Never derived from temperature.",
+      "anyOf": [{ "type": "string", "maxLength": 64 }, { "type": "null" }]
+    },
+    "icon": {
+      "description": "Icon code; the display draws no icon for codes it does not know.",
+      "enum": ["clear", "partly_cloudy", "cloudy", "rain", "snow", "sleet", "thunder", "fog", "wind", "unknown"]
+    },
+    "is_night": { "type": "boolean" },
+    "observed_at": { "$ref": "../common.schema.json#/$defs/utc_timestamp" },
+    "stale": {
+      "description": "True when the backend is showing an explicitly labeled stale reading.",
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

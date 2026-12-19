@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "revision": 103,
+  "generated_at": "2026-12-17T20:00:00Z",
+  "scenes": [
+    {
+      "id": "score-progress",
+      "template": "chart.v1",
+      "priority": 60,
+      "expires_at": "2026-12-17T20:30:00Z",
+      "data": {
+        "type": "step",
+        "title": "IOWA v NEB",
+        "x_axis": {
+          "type": "numeric"
+        },
+        "y_axis": {
+          "min": 0,
+          "unit": "pts"
+        },
+        "series": [
+          {
+            "name": "IOWA",
+            "color": "#FFCD00",
+            "x": [
+              0,
+              420,
+              1310,
+              2650
+            ],
+            "values": [
+              0,
+              7,
+              14,
+              24
+            ]
+          },
+          {
+            "name": "NEB",
+            "color": "#E41C38",
+            "x": [
+              0,
+              905,
+              3100
+            ],
+            "values": [
+              0,
+              3,
+              10
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

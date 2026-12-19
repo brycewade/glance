@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/status.schema.json",
+  "title": "device/<id>/status",
+  "description": "Retained device/service status. The MQTT last-will message is just {\"v\":1,\"state\":\"offline\"} because it is fixed at connect time. Unknown values are null. Never include passwords, BLE proof of possession or setup codes.",
+  "type": "object",
+  "required": ["v", "state"],
+  "properties": {
+    "v": { "$ref": "common.schema.json#/$defs/version" },
+    "state": { "enum": ["online", "offline"] },
+    "device_id": { "$ref": "common.schema.json#/$defs/device_id" },
+    "boot_id": { "type": "string", "maxLength": 16 },
+    "updated_at": { "$ref": "common.schema.json#/$defs/nullable_utc_timestamp" },
+    "uptime_ms": { "$ref": "common.schema.json#/$defs/uptime_ms" },
+    "station_mac": { "anyOf": [{ "$ref": "common.schema.json#/$defs/mac_address" }, { "type": "null" }] },
+    "hostname": { "$ref": "#/$defs/nullable_short" },
+    "firmware_version": { "$ref": "#/$defs/nullable_short" },
+    "build_sha": { "anyOf": [{ "type": "string", "pattern": "^[0-9a-f]{7,40}$" }, { "type": "null" }] },
+    "configured_ssid": { "$ref": "#/$defs/nullable_ssid" },
+    "connected_ssid": { "$ref": "#/$defs/nullable_ssid" },
+    "wifi_state": { "$ref": "#/$defs/nullable_short" },
+    "ip": { "anyOf": [{ "type": "string", "format": "ipv4" }, { "type": "null" }] },
+    "rssi_dbm": { "anyOf": [{ "type": "integer", "minimum": -127, "maximum": 0 }, { "type": "null" }] },
+    "clock_state": {
+      "anyOf": [
+        { "enum": ["UNSET", "RTC", "SYNCING", "SYNCED", "HOLDOVER", "INVALID"] },
+        { "type": "null" }
+      ]
+    },
+    "rtc_valid": { "type": ["boolean", "null"] },
+    "ntp_state": { "$ref": "#/$defs/nullable_short" },
+    "last_sync_at": { "$ref": "common.schema.json#/$defs/nullable_utc_timestamp" },
+    "tls_state": { "$ref": "#/$defs/nullable_short" },
+    "mqtt_state": { "$ref": "#/$defs/nullable_short" },
+    "backend_state": { "$ref": "#/$defs/nullable_short" },
+    "reset_reason": { "$ref": "#/$defs/nullable_short" }
+  },
+  "$defs": {
+    "nullable_short": {
+      "anyOf": [{ "type": "string", "maxLength": 32 }, { "type": "null" }]
+    },
+    "nullable_ssid": {
+      "description": "SSIDs are up to 32 bytes; 32 characters is the schema-level approximation.",
+      "anyOf": [{ "type": "string", "maxLength": 32 }, { "type": "null" }]
+    }
+  }
+}

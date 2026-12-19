@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "sent_at": "2026-12-17T20:00:00Z",
+  "uptime_ms": 42000,
+  "heap_free_bytes": 182000,
+  "heap_min_free_bytes": 151000,
+  "psram_free_bytes": 15800000,
+  "rssi_dbm": -61,
+  "mqtt_reconnects": 0,
+  "queue_drops": 0,
+  "refresh_hz": 120.5,
+  "board_temp_c": 31.2,
+  "dma_stalls": 0
+}

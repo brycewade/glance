@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "revision": 103,
+  "generated_at": "2026-12-17T20:00:00Z",
+  "scenes": [
+    {
+      "id": "score-progress",
+      "template": "chart.v1",
+      "priority": 60,
+      "expires_at": "2026-12-17T20:30:00Z",
+      "data": {
+        "type": "step",
+        "title": "IOWA v NEB",
+        "x_axis": {
+          "type": "numeric"
+        },
+        "y_axis": {
+          "min": 0,
+          "unit": "pts"
+        },
+        "series": [
+          {
+            "name": "IOWA",
+            "values": [
+              0,
+              7
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
