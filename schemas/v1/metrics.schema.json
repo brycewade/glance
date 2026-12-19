@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/metrics.schema.json",
+  "title": "device/<id>/metrics",
+  "description": "Non-retained periodic counters (QoS 0). Named fields are the common set; devices may add other numeric counters.",
+  "type": "object",
+  "required": ["v", "uptime_ms"],
+  "properties": {
+    "v": { "$ref": "common.schema.json#/$defs/version" },
+    "sent_at": { "$ref": "common.schema.json#/$defs/nullable_utc_timestamp" },
+    "uptime_ms": { "$ref": "common.schema.json#/$defs/uptime_ms" },
+    "heap_free_bytes": { "$ref": "#/$defs/count" },
+    "heap_min_free_bytes": { "$ref": "#/$defs/count" },
+    "psram_free_bytes": { "$ref": "#/$defs/count" },
+    "rssi_dbm": { "anyOf": [{ "type": "integer", "minimum": -127, "maximum": 0 }, { "type": "null" }] },
+    "mqtt_reconnects": { "$ref": "#/$defs/count" },
+    "queue_drops": { "$ref": "#/$defs/count" },
+    "refresh_hz": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+    "board_temp_c": { "anyOf": [{ "type": "number" }, { "type": "null" }] }
+  },
+  "additionalProperties": { "type": ["number", "null"] },
+  "$defs": {
+    "count": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] }
+  }
+}

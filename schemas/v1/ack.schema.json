@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/ack.schema.json",
+  "title": "display/<id>/ack",
+  "description": "Non-retained QoS 1 acknowledgement from the display. Senders report success only on status applied.",
+  "type": "object",
+  "required": ["v", "command_id", "status", "reason", "active_scene", "acked_at", "uptime_ms"],
+  "properties": {
+    "v": { "$ref": "common.schema.json#/$defs/version" },
+    "command_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "status": { "enum": ["applied", "rejected", "unavailable"] },
+    "reason": {
+      "description": "Null when applied; otherwise e.g. expired, duplicate, unknown_action, invalid_args, no_detail_link.",
+      "anyOf": [{ "type": "string", "maxLength": 64 }, { "type": "null" }]
+    },
+    "active_scene": {
+      "anyOf": [{ "$ref": "common.schema.json#/$defs/scene_id" }, { "type": "null" }]
+    },
+    "acked_at": { "$ref": "common.schema.json#/$defs/nullable_utc_timestamp" },
+    "uptime_ms": { "$ref": "common.schema.json#/$defs/uptime_ms" }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/templates/clock.v1.schema.json",
+  "title": "clock.v1 scene data",
+  "description": "Time comes from the display's own clock, never from this payload.",
+  "type": "object",
+  "properties": {
+    "show_seconds": { "type": "boolean", "default": false },
+    "show_date": { "type": "boolean", "default": true }
+  }
+}

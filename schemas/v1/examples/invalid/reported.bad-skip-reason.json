@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "revision": 103,
+  "rejected_revision": null,
+  "active_scene": "weather",
+  "firmware_version": "0.1.0",
+  "error": null,
+  "reported_at": "2026-12-17T20:00:00Z",
+  "uptime_ms": 42000,
+  "skipped_scenes": [
+    {
+      "id": "x",
+      "reason": "because"
+    }
+  ]
+}

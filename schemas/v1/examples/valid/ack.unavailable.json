@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "command_id": "c123",
+  "status": "unavailable",
+  "reason": "no_detail_link",
+  "active_scene": "weather",
+  "acked_at": "2026-12-17T20:00:00Z",
+  "uptime_ms": 43000
+}

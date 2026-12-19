@@ -3,7 +3,7 @@ All timings are initial engineering targets, configurable and subject to hardwar
 
 | ID | Requirement | Acceptance |
 |---|---|---|
-| DISP-01 | Drive 128×64 RGB using DMA; support two chained 64×64 panels or equivalent | Test pattern verifies corners, seam, RGB, row addressing; no persistent flicker |
+| DISP-01 | Drive 128×64 RGB using DMA; support two chained 64×64 panels or equivalent; panel size and chain length are one setting so panels can be added | Test pattern verifies corners, seam, RGB, row addressing and shows each panel's number and an arrow, so a wrong panel count or arrangement is obvious; no persistent flicker; emulator renders templates at 128×64 and 192×64 |
 | DISP-02 | Render text, primitives, icons and clipped scrolling regions | Fixture screenshots and physical demo |
 | DISP-03 | Configurable brightness, safe boot blanking, optional auto-dim | No startup flash; manual override works |
 | CLK-01 | Local clock with NTP, timezone America/Chicago, DST, optional RTC | Clock runs offline after sync; DST tests; unknown time indicated |
@@ -18,11 +18,11 @@ All timings are initial engineering targets, configurable and subject to hardwar
 | OPS-01 | Health, counters, logs, reproducible deploy and backups | Restart recovery and documented restore |
 
 ## Milestones
-- [ ] M1: physical display, test patterns, local rendering, serial diagnostics. No network required. Measure current, refresh, heap, PSRAM and temperature; aim for >=100 Hz panel refresh if feasible, document actual color-depth tradeoff.
+- [ ] M1: physical display, test patterns, local rendering, serial diagnostics. No network required. Measure current, refresh, heap, PSRAM and temperature; aim for >=100 Hz panel refresh if feasible, document actual color-depth tradeoff. If a TF card is present, record soak telemetry CSV and framebuffer screenshots to it.
 - [ ] M2: clock, NTP/RTC, timezone, Wi-Fi/MQTT, scene fixture, brightness and fallback. Run overnight.
 - [ ] M3: weather adapter using existing station cloud data first, stale handling, clock/weather rotation. RF weather later.
 - [ ] M4: sports adapter, team configuration, scheduled polling and live game scene. Test without waiting for a real game.
-- [ ] M4.5: authenticated OTA updates (NET-01) with rollback; USB recovery documented.
+- [ ] M4.5: authenticated OTA updates (NET-01) with rollback; offline update from a signed image on the TF card; USB recovery documented.
 - [ ] M5: Alexa custom skill, authenticated cloud relay, local control commands, acknowledgements; use fixture QR action until M11.
 - [ ] M6: Sonos now playing, then Echo metadata feasibility and adapter; do not block Sonos on Echo.
 - [ ] M7: Pi ADS-B receiver, geofence, flight enrichment and priority interruption.

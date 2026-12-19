@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/templates/scoreboard.v1.schema.json",
+  "title": "scoreboard.v1 scene data",
+  "description": "Period and clock are passed through as the provider supplies them; the display never invents a game clock.",
+  "type": "object",
+  "required": ["home", "away", "home_score", "away_score", "status"],
+  "properties": {
+    "home": { "type": "string", "minLength": 1, "maxLength": 8 },
+    "away": { "type": "string", "minLength": 1, "maxLength": 8 },
+    "home_score": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+    "away_score": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+    "status": {
+      "enum": ["scheduled", "live", "halftime", "delayed", "postponed", "final", "canceled"]
+    },
+    "period": { "anyOf": [{ "type": "string", "maxLength": 16 }, { "type": "null" }] },
+    "clock": { "anyOf": [{ "type": "string", "maxLength": 8 }, { "type": "null" }] },
+    "scheduled_at": { "$ref": "../common.schema.json#/$defs/nullable_utc_timestamp" },
+    "home_color": { "$ref": "../common.schema.json#/$defs/color" },
+    "away_color": { "$ref": "../common.schema.json#/$defs/color" },
+    "home_logo": { "$ref": "#/$defs/nullable_logo" },
+    "away_logo": { "$ref": "#/$defs/nullable_logo" },
+    "stale": { "type": "boolean", "default": false }
+  },
+  "$defs": {
+    "nullable_logo": {
+      "description": "Reserved: team logo asset. Displays without asset support, or without the asset cached, show the abbreviation.",
+      "anyOf": [{ "$ref": "../common.schema.json#/$defs/asset_id" }, { "type": "null" }]
+    }
+  }
+}

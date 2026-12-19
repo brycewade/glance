@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/desired.schema.json",
+  "title": "display/<id>/desired",
+  "description": "Complete scene set for one display, retained, replacing the previous set atomically. Serialized UTF-8 payload must not exceed 16 KiB (checked by the publisher, not expressible here). Scene IDs must be unique within the set. The display skips scenes with unknown templates and reports them.",
+  "type": "object",
+  "required": ["v", "revision", "generated_at", "scenes"],
+  "properties": {
+    "v": { "$ref": "common.schema.json#/$defs/version" },
+    "revision": { "$ref": "common.schema.json#/$defs/revision" },
+    "generated_at": { "$ref": "common.schema.json#/$defs/utc_timestamp" },
+    "scenes": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/scene" }
+    }
+  },
+  "$defs": {
+    "scene": {
+      "type": "object",
+      "required": ["id", "template", "priority", "expires_at", "data"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/scene_id" },
+        "template": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*\\.v[0-9]+$"
+        },
+        "priority": { "$ref": "common.schema.json#/$defs/priority" },
+        "expires_at": { "$ref": "common.schema.json#/$defs/utc_timestamp" },
+        "min_dwell_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600000
+        },
+        "data": { "type": "object" },
+        "resource_id": {
+          "description": "Reserved for M10/M11 detail links.",
+          "type": "string",
+          "maxLength": 64
+        },
+        "detail_url": {
+          "description": "Reserved for M10/M11: LAN URL for the scene's detail view.",
+          "type": "string",
+          "maxLength": 256
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "template": { "const": "clock.v1" } } },
+          "then": { "properties": { "data": { "$ref": "templates/clock.v1.schema.json" } } }
+        },
+        {
+          "if": { "properties": { "template": { "const": "weather.v1" } } },
+          "then": { "properties": { "data": { "$ref": "templates/weather.v1.schema.json" } } }
+        },
+        {
+          "if": { "properties": { "template": { "const": "scoreboard.v1" } } },
+          "then": { "properties": { "data": { "$ref": "templates/scoreboard.v1.schema.json" } } }
+        },
+        {
+          "if": { "properties": { "template": { "const": "chart.v1" } } },
+          "then": { "properties": { "data": { "$ref": "templates/chart.v1.schema.json" } } }
+        }
+      ]
+    }
+  }
+}

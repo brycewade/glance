@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "revision": 103,
+  "generated_at": "2026-12-17T20:00:00Z",
+  "scenes": [
+    {
+      "id": "clock",
+      "template": "clock.v1",
+      "priority": 0,
+      "data": {
+        "show_date": true
+      }
+    }
+  ]
+}

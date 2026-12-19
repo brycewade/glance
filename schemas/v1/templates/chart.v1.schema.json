@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/templates/chart.v1.schema.json",
+  "title": "chart.v1 scene data",
+  "description": "See docs/08-charts.md. Uniform samples: x_axis.step_s set, series carry values only. Irregular samples: no step_s, every series carries x with the same length as values (length equality and min < max are checked in code). Null breaks a line; never substitute zero. The cap is not tied to a display width: the backend sizes series from the display's reported width, and the display downsamples anything wider than its plot area. Publishers must serialize without NaN/Infinity.",
+  "type": "object",
+  "required": ["type", "x_axis", "y_axis", "series"],
+  "properties": {
+    "type": { "enum": ["line", "step", "bar"] },
+    "title": { "type": "string", "maxLength": 64 },
+    "value": {
+      "description": "Preformatted current value, e.g. 1.42 kW.",
+      "type": "string",
+      "maxLength": 16
+    },
+    "subtitle": { "type": "string", "maxLength": 64 },
+    "x_axis": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["time", "numeric"] },
+        "start": { "$ref": "../common.schema.json#/$defs/utc_timestamp" },
+        "step_s": { "type": "number", "exclusiveMinimum": 0 },
+        "labels": {
+          "description": "Optional, clipped; local-time text supplied by the backend.",
+          "type": "array",
+          "maxItems": 8,
+          "items": { "type": "string", "maxLength": 16 }
+        }
+      },
+      "if": { "properties": { "type": { "const": "time" } } },
+      "then": { "required": ["start"] }
+    },
+    "y_axis": {
+      "description": "Omit min/max to auto-scale; fixed bounds clip values.",
+      "type": "object",
+      "properties": {
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 8 }
+      }
+    },
+    "series": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["values"],
+        "properties": {
+          "name": { "type": "string", "maxLength": 32 },
+          "color": { "$ref": "../common.schema.json#/$defs/color" },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 256,
+            "items": { "type": ["number", "null"] }
+          },
+          "x": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 256,
+            "items": { "type": "number" }
+          }
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "fill": { "type": "boolean", "default": false },
+        "grid": { "type": "boolean", "default": false },
+        "show_latest": { "type": "boolean", "default": false }
+      }
+    }
+  },
+  "if": {
+    "properties": { "x_axis": { "required": ["step_s"] } }
+  },
+  "then": {
+    "properties": { "series": { "items": { "not": { "required": ["x"] } } } }
+  },
+  "else": {
+    "properties": { "series": { "items": { "required": ["x"] } } }
+  }
+}

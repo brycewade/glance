@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "revision": 103,
+  "generated_at": "2026-12-17T20:00:00Z",
+  "scenes": [
+    {
+      "id": "game123",
+      "template": "scoreboard.v1",
+      "priority": 60,
+      "expires_at": "2026-12-17T20:02:00Z",
+      "min_dwell_ms": 8000,
+      "data": {
+        "home": "IOWA",
+        "away": "NEB",
+        "home_score": null,
+        "away_score": null,
+        "period": null,
+        "clock": null,
+        "status": "scheduled",
+        "scheduled_at": "2026-12-18T01:00:00Z"
+      }
+    }
+  ]
+}

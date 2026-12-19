@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "revision": 103,
+  "generated_at": "2026-12-17T20:00:00Z",
+  "scenes": [
+    {
+      "id": "power-1h",
+      "template": "chart.v1",
+      "priority": 20,
+      "expires_at": "2026-12-17T21:05:00Z",
+      "min_dwell_ms": 8000,
+      "data": {
+        "type": "line",
+        "title": "Home Power",
+        "value": "1.42 kW",
+        "subtitle": "Last hour",
+        "x_axis": {
+          "type": "time",
+          "start": "2026-12-17T20:00:00Z",
+          "step_s": 600,
+          "labels": [
+            "20:00",
+            "21:00"
+          ]
+        },
+        "y_axis": {
+          "min": 0,
+          "max": 5000,
+          "unit": "W"
+        },
+        "series": [
+          {
+            "name": "P",
+            "x": [
+              0,
+              1
+            ],
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "options": {
+          "fill": true,
+          "grid": true,
+          "show_latest": true
+        }
+      }
+    }
+  ]
+}

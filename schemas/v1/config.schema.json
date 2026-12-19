@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/config.schema.json",
+  "title": "display/<id>/config",
+  "description": "Retained display configuration from backend/admin. The display validates bounds, keeps its last good config on rejection, and falls back to compiled defaults when none is received.",
+  "type": "object",
+  "required": ["v", "updated_at"],
+  "properties": {
+    "v": { "$ref": "common.schema.json#/$defs/version" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/utc_timestamp" },
+    "timezone": {
+      "type": "object",
+      "required": ["iana", "posix"],
+      "properties": {
+        "iana": {
+          "description": "Name for humans and the backend, e.g. America/Chicago.",
+          "type": "string",
+          "maxLength": 64
+        },
+        "posix": {
+          "description": "POSIX TZ rule the firmware applies (it carries no tz database), e.g. CST6CDT,M3.2.0,M11.1.0. The backend derives it from iana.",
+          "type": "string",
+          "maxLength": 64
+        }
+      }
+    },
+    "brightness": {
+      "type": "object",
+      "properties": {
+        "mode": { "enum": ["manual", "auto"] },
+        "level": { "$ref": "common.schema.json#/$defs/percent" },
+        "min": { "$ref": "common.schema.json#/$defs/percent" },
+        "max": { "$ref": "common.schema.json#/$defs/percent" }
+      }
+    },
+    "quiet_hours": {
+      "description": "Local time; end before start means the window crosses midnight.",
+      "type": "object",
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "start": { "$ref": "#/$defs/local_time" },
+        "end": { "$ref": "#/$defs/local_time" },
+        "brightness": { "$ref": "common.schema.json#/$defs/percent" }
+      },
+      "if": { "properties": { "enabled": { "const": true } } },
+      "then": { "required": ["start", "end"] }
+    },
+    "priorities": {
+      "description": "Priority override per template, e.g. {\"weather.v1\": 20}.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*\\.v[0-9]+$" },
+      "additionalProperties": { "$ref": "common.schema.json#/$defs/priority" }
+    },
+    "rotation_dwell_ms": {
+      "description": "Idle rotation dwell per template, e.g. clock 20000, weather 10000.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*\\.v[0-9]+$" },
+      "additionalProperties": { "type": "integer", "minimum": 1000, "maximum": 600000 }
+    },
+    "max_continuous_ms": {
+      "description": "Longest one scene may hold the display while others are eligible.",
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 600000
+    }
+  },
+  "$defs": {
+    "local_time": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    }
+  }
+}

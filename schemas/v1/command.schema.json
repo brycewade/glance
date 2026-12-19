@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/brycewade/glance/main/schemas/v1/command.schema.json",
+  "title": "display/<id>/command",
+  "description": "Non-retained QoS 1 command from the backend command handler. The display rejects expired, unknown or malformed commands and deduplicates command_id until expiry. Reserved now; Alexa/web senders arrive in M5/M10.",
+  "type": "object",
+  "required": ["v", "command_id", "issued_at", "expires_at", "action"],
+  "properties": {
+    "v": { "$ref": "common.schema.json#/$defs/version" },
+    "command_id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9._:-]+$" },
+    "issued_at": { "$ref": "common.schema.json#/$defs/utc_timestamp" },
+    "expires_at": { "$ref": "common.schema.json#/$defs/utc_timestamp" },
+    "action": {
+      "enum": [
+        "show_details",
+        "hold",
+        "resume",
+        "select_scene",
+        "set_brightness",
+        "show_diagnostics",
+        "show_network_status",
+        "show_system_status"
+      ]
+    },
+    "args": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "action": { "const": "select_scene" } } },
+      "then": {
+        "required": ["args"],
+        "properties": {
+          "args": {
+            "required": ["scene_id"],
+            "properties": { "scene_id": { "$ref": "common.schema.json#/$defs/scene_id" } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "action": { "const": "set_brightness" } } },
+      "then": {
+        "required": ["args"],
+        "properties": {
+          "args": {
+            "required": ["level"],
+            "properties": { "level": { "$ref": "common.schema.json#/$defs/percent" } }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": { "enum": ["show_details", "hold", "show_diagnostics", "show_network_status", "show_system_status"] }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "properties": { "duration_s": { "type": "integer", "minimum": 1, "maximum": 3600 } }
+          }
+        }
+      }
+    }
+  ]
+}

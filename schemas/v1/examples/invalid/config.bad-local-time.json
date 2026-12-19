@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "updated_at": "2026-12-17T20:00:00Z",
+  "timezone": {
+    "iana": "America/Chicago",
+    "posix": "CST6CDT,M3.2.0,M11.1.0"
+  },
+  "brightness": {
+    "mode": "manual",
+    "level": 40,
+    "min": 5,
+    "max": 80
+  },
+  "quiet_hours": {
+    "enabled": true,
+    "start": "24:00",
+    "end": "06:00"
+  },
+  "priorities": {
+    "clock.v1": 0,
+    "weather.v1": 20,
+    "scoreboard.v1": 60,
+    "chart.v1": 20
+  },
+  "rotation_dwell_ms": {
+    "clock.v1": 20000,
+    "weather.v1": 10000,
+    "chart.v1": 10000
+  },
+  "max_continuous_ms": 20000
+}
