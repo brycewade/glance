@@ -81,3 +81,8 @@ Still open: InfluxDB inventory (owner researching existing setup); exact panel/c
 | Emulator | Writes PNGs with a small built-in encoder (uncompressed deflate) instead of lodepng/stb: no third-party code, files are small at panel sizes |
 | Startup brightness | 32/255 until current draw is measured |
 | Not yet | Geometry from NVS (defaults for now), boot logo, fonts, board temperature, TF card soak logging, golden images |
+
+## Future event source ideas (M9, not scheduled)
+| Idea | Notes |
+|---|---|
+| Approval alerts | Claude Code `Notification` hook publishes "approval needed" to the broker (client cert, short timeout so it never blocks); prompt/tool hooks publish a clear. GitHub PR review requests and Actions waiting for approval come from the backend polling the GitHub API with a read-only token (no webhooks: they need a public endpoint). Show the source only, never command text. Work-account repos need a work token on the home Pi: check employer policy first. Needs `alert.v1` |
