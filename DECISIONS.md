@@ -71,3 +71,18 @@ Still open: InfluxDB inventory (owner researching existing setup); exact panel/c
 | Native emulator | Adafruit GFX doesn't build natively. Render through a small project canvas interface using GFXfont-format fonts; device backend draws to the DMA driver, native backend writes PNG (lodepng or stb_image_write) for Unity golden tests |
 | Python InfluxDB client | `influxdb` 5.3.2 (MIT) is archived/unmaintained; pure Python, test on 3.12+, keep the HTTP fallback adapter ready |
 | GPL dependencies | rtl_433 (GPL-2.0), rtl_433_ESP (GPL-3.0), readsb (GPL-3.0-or-later). readsb runs as a separate process (no linking). RF-node firmware that links rtl_433_ESP is distributed as GPL-3.0; RadioLib (MIT) avoids this |
+
+## Display firmware skeleton, 2026-12-19 (builds; not yet run on hardware)
+| Topic | Decision |
+|---|---|
+| Verified versions | PlatformIO Core 6.2.0 (uv tool); `platformio/espressif32 @ 8.0.0` installs Arduino-ESP32 3.3.12 (package 4.30312.261116); HUB75 library 3.1.3; `platformio/native @ 1.2.1`; Unity 2.6.1. `pio run -e esp32s3` builds cleanly against them |
+| HUB75 pins | Taken from the board variant's `WS_HUB75_*` macros, which match Waveshare's documented pins |
+| Rendering | Templates draw through `glance::Canvas` (RGB565). The driver is built with `NO_GFX`, so Adafruit GFX isn't a dependency; text will use our own GFXfont renderer |
+| Emulator | Writes PNGs with a small built-in encoder (uncompressed deflate) instead of lodepng/stb: no third-party code, files are small at panel sizes |
+| Startup brightness | 32/255 until current draw is measured |
+| Not yet | Geometry from NVS (defaults for now), boot logo, fonts, board temperature, TF card soak logging, golden images |
+
+## Future event source ideas (M9, not scheduled)
+| Idea | Notes |
+|---|---|
+| Approval alerts | Claude Code `Notification` hook publishes "approval needed" to the broker (client cert, short timeout so it never blocks); prompt/tool hooks publish a clear. GitHub PR review requests and Actions waiting for approval come from the backend polling the GitHub API with a read-only token (no webhooks: they need a public endpoint). Show the source only, never command text. Work-account repos need a work token on the home Pi: check employer policy first. Needs `alert.v1` |
